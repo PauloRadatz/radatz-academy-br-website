@@ -1,0 +1,3 @@
+# Cloudflare edge redirects (processed before static fallback).
+# Legacy homepage alias
+/home / 301

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Radatz Academy BR">
+  <rect width="64" height="64" rx="14" fill="#0A0A0B"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+  <path d="M16 44V20h10.5c5.4 0 8.8 2.9 8.8 7.5 0 3.3-1.8 5.7-4.8 6.8L36 44h-5.4l-4.9-8.8H21V44h-5zm5-13h5c2.6 0 4.2-1.3 4.2-3.5S28.6 24 26 24h-5v7z" fill="#FAFAFB"/>
+  <path d="M38.8 44l6.8-24h5.1l6.8 24h-5.1l-1.3-5.2h-5.9L43.9 44h-5.1zm7.4-9.2h3.9l-2-7.8-1.9 7.8z" fill="#EF4444"/>
+</svg>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Radatz Academy BR — Design System v1.0 (Obsidian / Steel / Crimson)</title>
+
+  <!-- Fonts (Visual Reference CDN; Production uses self-hosted woff2 in public/assets/fonts/) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN + Radatz Academy Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
+
+  <!-- Iconify Solar Icon Set -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <!-- Radatz Academy Design System Styles -->
+  <link rel="stylesheet" href="academy-design-system.css" />
+</head>
+
+<body class="antialiased selection:bg-crimson-600 selection:text-white">
+  <!-- Subtle architectural film grain -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- 12-Column Architectural Guideline Layer (Digital Architect) -->
+  <div
+    class="fixed inset-0 pointer-events-none grid grid-cols-1 md:grid-cols-12 gap-0 z-0 h-full w-full max-w-[1400px] mx-auto border-x border-steel-300/60"
+    aria-hidden="true">
+    <div class="hidden md:block md:col-span-3 border-r border-steel-300/40 h-full"></div>
+    <div class="hidden md:block md:col-span-6 border-r border-steel-300/40 h-full"></div>
+    <div class="hidden md:block md:col-span-3 h-full"></div>
+  </div>
+
+  <!-- MAIN ARCHITECTURAL FRAME -->
+  <div class="max-w-[1400px] mx-auto relative bg-transparent z-10 border-x border-steel-300 shadow-2xl shadow-black/5">
+
+    <!-- STICKY HEADER -->
+    <header
+      class="sticky top-0 z-50 bg-[#F1F1F2]/85 backdrop-blur-md border-b border-steel-300 transition-all duration-500"
+      id="main-header">
+      <div class="flex justify-between items-center px-6 py-4">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded bg-obsidian-950 text-white font-mono text-xs font-bold flex items-center justify-center border border-crimson-600/60">RA</span>
+          <span class="text-xs font-mono uppercase tracking-widest text-steel-600 hidden sm:inline">Design System v1.0</span>
+        </div>
+
+        <a href="#hero" class="flex items-center gap-2 group">
+          <span class="w-2 h-2 rounded-full bg-crimson-600 animate-pulse-dot"></span>
+          <span class="font-display font-bold tracking-tight text-base text-steel-950">RADATZ <span class="text-crimson-600">ACADEMY</span></span>
+        </a>
+
+        <nav aria-label="Navegação do Design System" class="flex items-center gap-4 md:gap-6">
+          <a href="#typography" class="text-xs font-mono uppercase tracking-wider text-steel-600 hover:text-crimson-700 transition-colors">Tipo</a>
+          <a href="#colors" class="text-xs font-mono uppercase tracking-wider text-steel-600 hover:text-crimson-700 transition-colors">Cores</a>
+          <a href="#components" class="text-xs font-mono uppercase tracking-wider text-steel-600 hover:text-crimson-700 transition-colors">UI</a>
+          <a href="#icons" class="text-xs font-mono uppercase tracking-wider text-steel-600 hover:text-crimson-700 transition-colors hidden sm:inline">Ícones</a>
+          <a href="#motion" class="text-xs font-mono uppercase tracking-wider text-steel-600 hover:text-crimson-700 transition-colors hidden md:inline">Motion</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO / SHOWCASE (PRIMEIRA DOBRA DE DEMONSTRAÇÃO)                 -->
+    <!-- =================================================================== -->
+    <section id="hero"
+      class="relative min-h-[86vh] grid grid-cols-1 md:grid-cols-12 border-b border-steel-300 overflow-hidden bg-grid-light bg-grid-animated">
+
+      <!-- Ambient Crimson & Slate Radial Glows -->
+      <div
+        class="absolute -top-24 left-1/3 w-[560px] h-[560px] rounded-full pointer-events-none blur-3xl animate-aura"
+        style="background: radial-gradient(circle, rgba(220,38,38,0.12) 0%, transparent 68%);"
+        aria-hidden="true"></div>
+      <div
+        class="absolute bottom-0 left-8 w-80 h-80 rounded-full pointer-events-none blur-3xl"
+        style="background: radial-gradient(circle, rgba(17,17,19,0.06) 0%, transparent 70%);"
+        aria-hidden="true"></div>
+
+      <!-- Left Column: Display Typography & Controls -->
+      <div class="col-span-1 md:col-span-8 p-8 md:p-16 flex flex-col justify-center relative">
+        <!-- Floating Technical Emblem -->
+        <div class="hidden lg:flex absolute top-14 right-14 animate-float items-center gap-2 px-3.5 py-2 glass-panel rounded-full text-xs font-mono text-steel-600">
+          <iconify-icon icon="solar:bolt-circle-bold-duotone" class="text-lg text-crimson-600"></iconify-icon>
+          <span>OBSIDIAN · STEEL · CRIMSON</span>
+        </div>
+
+        <div class="mb-6 flex flex-wrap items-center gap-3 animate-on-scroll delay-100">
+          <span
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-crimson-600/30 rounded-full text-xs font-mono uppercase tracking-wider bg-crimson-600/10 text-crimson-700 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600 animate-pulse-dot"></span>
+            System Status: Operational
+          </span>
+          <span class="text-xs font-mono uppercase tracking-widest text-steel-500">
+            Zero-CDN Cloudflare Ready
+          </span>
+        </div>
+
+        <h1 class="font-display text-6xl sm:text-7xl lg:text-[6.25rem] font-bold tracking-tighter leading-[0.9] text-steel-950 mb-8"
+          id="hero-title">
+          <span class="text-reveal-wrapper block"><span class="text-reveal-content delay-100">Precision</span></span>
+          <span class="text-reveal-wrapper block"><span class="text-reveal-content delay-200 text-outline">Identity</span></span>
+          <span class="text-reveal-wrapper block"><span class="text-reveal-content delay-300">System<span class="text-crimson-600">.</span></span></span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-steel-600 max-w-xl leading-relaxed animate-on-scroll delay-500">
+          Linguagem visual híbrida para a <strong class="text-steel-950 font-semibold">Radatz Academy BR</strong>:
+          precisão arquitetural de engenharia, superfícies neutras em preto e cinza, lettering transparente e energia
+          cinética em vermelho crimson.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4 animate-on-scroll delay-700">
+          <a href="#components" class="btn-beam group">
+            <span>Explorar Componentes</span>
+            <iconify-icon icon="solar:arrow-right-up-linear"
+              class="text-lg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></iconify-icon>
+          </a>
+          <a href="#colors" class="beam-ring">
+            <span class="beam-ring-spinner" aria-hidden="true"></span>
+            <span class="beam-ring-inner">
+              <span>Tokens de Cor</span>
+              <iconify-icon icon="solar:palette-2-linear" class="text-base text-crimson-500"></iconify-icon>
+            </span>
+          </a>
+          <button id="ra-open-modal" type="button"
+            class="px-6 py-3.5 border border-steel-950 rounded-full text-xs font-mono font-semibold uppercase tracking-widest text-steel-950 hover:bg-steel-950 hover:text-white transition-colors">
+            Testar Modal
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: 3D Kinetic Card Stack (Obsidian + Crimson + Light) -->
+      <div
+        class="col-span-1 md:col-span-4 border-t md:border-t-0 md:border-l border-steel-300 relative bg-white/45 backdrop-blur-sm overflow-hidden flex items-center justify-center p-10 min-h-[420px]">
+
+        <div class="relative w-64 h-80 perspective-1000 group cursor-pointer">
+          <!-- Back Layer 3 (Crimson) -->
+          <div
+            class="absolute inset-0 bg-crimson-600 rounded-xl shadow-lg transform translate-x-7 translate-y-7 transition-all duration-700 ease-out group-hover:-rotate-y-12 group-hover:-translate-x-3 group-hover:translate-y-4 border border-crimson-700 z-10 flex items-end justify-between p-5 text-white/90">
+            <span class="font-mono text-[11px] uppercase tracking-widest">Crimson</span>
+            <span class="font-mono text-xs">03</span>
+          </div>
+
+          <!-- Middle Layer 2 (Architectural Light) -->
+          <div
+            class="absolute inset-0 bg-[#F1F1F2] rounded-xl shadow-xl transform translate-x-3.5 translate-y-3.5 transition-all duration-700 ease-out group-hover:translate-x-0 group-hover:translate-y-0 border border-steel-300 flex flex-col justify-between p-6 z-20">
+            <div class="flex justify-between items-center text-steel-500">
+              <iconify-icon icon="solar:layers-minimalistic-bold-duotone" class="text-2xl text-steel-950"></iconify-icon>
+              <span class="font-mono text-xs">02</span>
+            </div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-steel-500">Steel Surface</div>
+          </div>
+
+          <!-- Front Layer 1 (Obsidian Black + Flashlight) -->
+          <div
+            class="glow-card glow-card-dark absolute inset-0 bg-obsidian-950 rounded-xl shadow-2xl transform transition-all duration-700 ease-out group-hover:rotate-y-12 group-hover:translate-x-3 border border-white/10 flex flex-col justify-between p-6 z-30">
+            <div class="flex justify-between items-center relative z-10">
+              <div class="w-9 h-9 rounded-lg bg-crimson-600/20 border border-crimson-500/40 flex items-center justify-center">
+                <iconify-icon icon="solar:bolt-bold" class="text-xl text-crimson-500"></iconify-icon>
+              </div>
+              <span class="font-mono text-xs text-steel-400">01 / DS</span>
+            </div>
+            <div class="space-y-3 relative z-10">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-crimson-500">Radatz Academy BR</div>
+              <div class="text-2xl font-display font-bold tracking-tight text-white leading-tight">Obsidian<br />Kinetic</div>
+              <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full w-2/3 bg-gradient-to-r from-crimson-600 to-crimson-400"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute inset-x-0 bottom-0 h-20 pointer-events-none bg-gradient-to-t from-[#F1F1F2] to-transparent"></div>
+      </div>
+
+      <!-- Bottom Marquee Ribbon -->
+      <div class="col-span-1 md:col-span-12 border-t border-steel-300 bg-obsidian-950 text-white py-3.5 overflow-hidden">
+        <div class="marquee-container">
+          <div class="marquee-content gap-10">
+            <span class="text-xs font-mono uppercase tracking-super-wide text-steel-300">Architectural Grids</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+            <span class="text-xs font-mono uppercase tracking-super-wide text-white">Obsidian &amp; Crimson</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+            <span class="text-xs font-mono uppercase tracking-super-wide text-steel-300">OpenDSS · Python · BDGD</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+            <span class="text-xs font-mono uppercase tracking-super-wide text-white">Fluid Kinetic Motion</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+            <span class="text-xs font-mono uppercase tracking-super-wide text-steel-300">Zero-CDN Performance</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+          </div>
+          <div class="marquee-content gap-10" aria-hidden="true">
+            <span class="text-xs font-mono uppercase tracking-super-wide text-steel-300">Architectural Grids</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+            <span class="text-xs font-mono uppercase tracking-super-wide text-white">Obsidian &amp; Crimson</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+            <span class="text-xs font-mono uppercase tracking-super-wide text-steel-300">OpenDSS · Python · BDGD</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+            <span class="text-xs font-mono uppercase tracking-super-wide text-white">Fluid Kinetic Motion</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+            <span class="text-xs font-mono uppercase tracking-super-wide text-steel-300">Zero-CDN Performance</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. TIPOGRAFIA (FULL SPEC: H1-H6 + BODY + CAPTIONS/LABELS/HELPER)    -->
+    <!-- =================================================================== -->
+    <section id="typography" class="border-b border-steel-300 bg-[#F1F1F2] relative">
+      <!-- Section Header -->
+      <div class="grid grid-cols-1 md:grid-cols-12 border-b border-steel-300 bg-white/60 backdrop-blur-sm">
+        <div class="col-span-1 md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-steel-300">
+          <span class="text-xs font-mono uppercase tracking-widest text-crimson-700 font-semibold block mb-2">01 / Foundations</span>
+          <h2 class="font-display text-3xl font-semibold tracking-tight text-steel-950">Tipografia</h2>
+        </div>
+        <div class="col-span-1 md:col-span-6 p-8 flex flex-col justify-center gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+            <div class="p-3 bg-white border border-steel-300 rounded-lg">
+              <div class="text-steel-500 uppercase mb-1">Primary Sans</div>
+              <div class="font-semibold text-steel-950">Inter</div>
+              <div class="text-steel-500 mt-1">300–800 · system-ui</div>
+            </div>
+            <div class="p-3 bg-white border border-steel-300 rounded-lg">
+              <div class="text-steel-500 uppercase mb-1">Display Accent</div>
+              <div class="font-semibold text-steel-950">Space Grotesk</div>
+              <div class="text-steel-500 mt-1">500–700 · Inter</div>
+            </div>
+            <div class="p-3 bg-white border border-steel-300 rounded-lg">
+              <div class="text-steel-500 uppercase mb-1">Monospace</div>
+              <div class="font-semibold text-steel-950">JetBrains Mono</div>
+              <div class="text-steel-500 mt-1">400–700 · Consolas</div>
+            </div>
+          </div>
+          <p class="text-xs font-mono text-steel-600">
+            Estratégia de carregamento: <strong class="text-steel-950">Produção</strong> usa fontes variáveis <code class="px-1.5 py-0.5 bg-white border border-steel-300 rounded">.woff2</code> locais em <code>/assets/fonts/</code> com <code>font-display: swap</code> (zero CDN externo). <strong class="text-steel-950">Vitrine</strong> usa Google Fonts CDN.
+          </p>
+        </div>
+        <div class="hidden md:flex col-span-3 p-8 border-l border-steel-300 items-center justify-end bg-grid-light">
+          <span class="font-display text-5xl font-bold tracking-tighter text-outline leading-none text-right">Type<br />Scale</span>
+        </div>
+      </div>
+
+      <!-- Full Type Scale Rows (H1 -> H6, Body-lg, Body, Body-sm, Caption, Label, Helper) -->
+      <div class="divide-y divide-steel-300 bg-white/70">
+        <!-- H1 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-8 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-crimson-700 font-semibold mb-2 md:mb-0">H1 / Display</div>
+          <div class="col-span-6">
+            <div class="font-display text-4xl md:text-6xl font-bold tracking-[-0.035em] leading-[1.05] text-steel-950">Formação Prática</div>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>Inter / Space Grotesk · 700</div>
+            <div>clamp(2.25rem, 5vw, 3.75rem) · lh 1.05</div>
+            <div>ls -0.035em · transform none</div>
+          </div>
+        </div>
+
+        <!-- H2 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-7 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-steel-600 mb-2 md:mb-0">H2 / Section Title</div>
+          <div class="col-span-6">
+            <div class="font-display text-3xl md:text-4xl font-bold tracking-[-0.025em] leading-[1.15] text-steel-950">Trilhas de Aprendizado</div>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>Inter / Space Grotesk · 700</div>
+            <div>clamp(1.75rem, 3.4vw, 2.5rem) · lh 1.15</div>
+            <div>ls -0.025em · transform none</div>
+          </div>
+        </div>
+
+        <!-- H3 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-6 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-steel-600 mb-2 md:mb-0">H3 / Subsection</div>
+          <div class="col-span-6">
+            <div class="font-sans text-2xl font-semibold tracking-[-0.02em] leading-[1.22] text-steel-950">Modelagem de Redes Elétricas</div>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>Inter · 600</div>
+            <div>1.5rem (24px) · lh 1.22</div>
+            <div>ls -0.02em · transform none</div>
+          </div>
+        </div>
+
+        <!-- H4 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-5 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-steel-600 mb-2 md:mb-0">H4 / Card Heading</div>
+          <div class="col-span-6">
+            <div class="font-sans text-lg font-semibold tracking-[-0.015em] leading-[1.3] text-steel-950">OpenDSS | Fundamentos e Essenciais</div>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>Inter · 600</div>
+            <div>1.125rem (18px) · lh 1.30</div>
+            <div>ls -0.015em · transform none</div>
+          </div>
+        </div>
+
+        <!-- H5 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-5 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-steel-600 mb-2 md:mb-0">H5 / Group Title</div>
+          <div class="col-span-6">
+            <div class="font-sans text-base font-semibold tracking-[-0.01em] leading-[1.35] text-steel-950">Integração OpenDSS e Python</div>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>Inter · 600</div>
+            <div>1rem (16px) · lh 1.35</div>
+            <div>ls -0.01em · transform none</div>
+          </div>
+        </div>
+
+        <!-- H6 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-5 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-steel-600 mb-2 md:mb-0">H6 / Micro Heading</div>
+          <div class="col-span-6">
+            <div class="font-mono text-sm font-semibold tracking-[0.06em] leading-[1.4] uppercase text-steel-900">OPÇÕES DE ASSINATURA</div>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>JetBrains Mono · 600</div>
+            <div>0.875rem (14px) · lh 1.40</div>
+            <div>ls 0.06em · transform uppercase</div>
+          </div>
+        </div>
+
+        <!-- Body LG -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-6 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-steel-600 mb-2 md:mb-0">Body Large</div>
+          <div class="col-span-6">
+            <p class="font-sans text-[1.125rem] font-normal tracking-[-0.005em] leading-[1.7] text-steel-700">
+              Formação contínua, prática e orientada aos estudos reais de fluxo de potência e automação em Python.
+            </p>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>Inter · 400</div>
+            <div>1.125rem (18px) · lh 1.70</div>
+            <div>ls -0.005em · transform none</div>
+          </div>
+        </div>
+
+        <!-- Body Base -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-6 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-steel-600 mb-2 md:mb-0">Body Default</div>
+          <div class="col-span-6">
+            <p class="font-sans text-base font-normal tracking-[0em] leading-[1.68] text-steel-600">
+              Aulas curtas e objetivas combinando demonstração prática, lousa digital e exercícios com solução comentada.
+            </p>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>Inter · 400</div>
+            <div>1rem (16px) · lh 1.68</div>
+            <div>ls 0em · transform none</div>
+          </div>
+        </div>
+
+        <!-- Body Small -->
+        <div class="grid grid-cols-1 md:grid-cols-12 p-6 md:px-10 md:py-5 items-baseline hover:bg-white transition-colors reveal">
+          <div class="col-span-3 font-mono text-xs uppercase tracking-widest text-steel-600 mb-2 md:mb-0">Body Small</div>
+          <div class="col-span-6">
+            <p class="font-sans text-sm font-normal tracking-[0em] leading-[1.6] text-steel-600">
+              py-dss-interface: Controle e Automação do OpenDSS com Python — scripts e modelos reutilizáveis.
+            </p>
+          </div>
+          <div class="col-span-3 mt-3 md:mt-0 md:text-right font-mono text-[11px] text-steel-500 space-y-0.5">
+            <div>Inter · 400</div>
+            <div>0.875rem (14px) · lh 1.60</div>
+            <div>ls 0em · transform none</div>
+          </div>
+        </div>
+
+        <!-- Caption / Label / Helper -->
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-steel-300 bg-[#F1F1F2]/70">
+          <div class="p-6 md:p-8">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-crimson-700 font-semibold mb-2">Label / Badge</div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-600/10 border border-crimson-600/25 text-crimson-700 font-mono text-xs font-semibold tracking-[0.08em] uppercase">
+              A PLATAFORMA
+            </div>
+            <div class="font-mono text-[11px] text-steel-500 mt-3">JetBrains Mono · 600 · 0.75rem · lh 1.2 · ls 0.08em · uppercase</div>
+          </div>
+          <div class="p-6 md:p-8">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-steel-600 font-semibold mb-2">Caption / Meta</div>
+            <div class="font-mono text-xs font-medium tracking-[0.04em] leading-[1.4] uppercase text-steel-500">
+              10+ ANOS · POLI-USP · 100K+ DOWNLOADS
+            </div>
+            <div class="font-mono text-[11px] text-steel-500 mt-3">JetBrains Mono · 500 · 0.75rem · lh 1.4 · ls 0.04em · uppercase</div>
+          </div>
+          <div class="p-6 md:p-8">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-steel-600 font-semibold mb-2">Helper Text</div>
+            <div class="font-sans text-[0.8125rem] font-normal tracking-[0em] leading-[1.5] text-steel-500">
+              Acesso anual imediato com atualizações e novos cursos incluídos.
+            </div>
+            <div class="font-mono text-[11px] text-steel-500 mt-3">Inter · 400 · 0.8125rem · lh 1.5 · ls 0em · none</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SISTEMA DE CORES (HEX, RGB, HSL, OPACITY, GRADIENTS, CONTRAST)   -->
+    <!-- =================================================================== -->
+    <section id="colors" class="border-b border-steel-300 bg-[#F1F1F2]">
+      <div class="grid grid-cols-1 md:grid-cols-12 border-b border-steel-300 bg-white/60">
+        <div class="col-span-1 md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-steel-300">
+          <span class="text-xs font-mono uppercase tracking-widest text-crimson-700 font-semibold block mb-2">02 / Foundations</span>
+          <h2 class="font-display text-3xl font-semibold tracking-tight text-steel-950">Sistema de Cores</h2>
+        </div>
+        <div class="col-span-1 md:col-span-9 p-8 flex flex-col justify-center">
+          <p class="text-sm text-steel-600 max-w-2xl">
+            Paleta arquitetural de alto contraste em <strong>Preto Obsidian</strong>, <strong>Cinza Steel</strong> e <strong>Vermelho Crimson</strong>. Clique em qualquer swatch para copiar o código Hex. Todos os pares principais atendem <strong>WCAG AA / AAA</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Palette Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-steel-300">
+        <!-- Obsidian 950 -->
+        <div data-copy-hex="#0A0A0B"
+          class="p-6 bg-obsidian-950 text-white border-b lg:border-b-0 sm:border-r border-steel-800 flex flex-col justify-between min-h-[260px] cursor-pointer hover:brightness-110 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/10 text-steel-300">Primary Dark</span>
+            <span data-copy-feedback class="text-[10px] font-mono text-crimson-500">AAA 19.6:1</span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-display font-bold text-lg">Obsidian Black</div>
+            <div class="font-mono text-xs text-steel-300">#0A0A0B · rgb(10,10,11)</div>
+            <div class="font-mono text-[11px] text-steel-400">hsl(240, 5%, 4%)</div>
+            <div class="text-[11px] text-steel-400 pt-2 border-t border-white/10">Background: Hero, Trilhas, Professor, Preço, Footer</div>
+          </div>
+        </div>
+
+        <!-- Carbon 900 -->
+        <div data-copy-hex="#141416"
+          class="p-6 bg-obsidian-900 text-white border-b lg:border-b-0 lg:border-r border-steel-800 flex flex-col justify-between min-h-[260px] cursor-pointer hover:brightness-110 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/10 text-steel-300">Secondary Dark</span>
+            <span data-copy-feedback class="text-[10px] font-mono text-crimson-500">AAA 17.8:1</span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-display font-bold text-lg">Carbon Surface</div>
+            <div class="font-mono text-xs text-steel-300">#141416 · rgb(20,20,22)</div>
+            <div class="font-mono text-[11px] text-steel-400">hsl(240, 5%, 8%)</div>
+            <div class="text-[11px] text-steel-400 pt-2 border-t border-white/10">Cards escuros, planos de preço, superfícies elevadas</div>
+          </div>
+        </div>
+
+        <!-- Architectural Base Light -->
+        <div data-copy-hex="#F1F1F2"
+          class="p-6 bg-[#F1F1F2] text-steel-950 border-b sm:border-b-0 sm:border-r border-steel-300 flex flex-col justify-between min-h-[260px] cursor-pointer hover:bg-steel-200/70 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-black/5 text-steel-700">Neutral Base</span>
+            <span data-copy-feedback class="text-[10px] font-mono text-steel-600">AAA 16.5:1</span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-display font-bold text-lg">Architectural Gray</div>
+            <div class="font-mono text-xs text-steel-700">#F1F1F2 · rgb(241,241,242)</div>
+            <div class="font-mono text-[11px] text-steel-500">hsl(240, 4%, 95%)</div>
+            <div class="text-[11px] text-steel-600 pt-2 border-t border-steel-300">Background: Seções editoriais claras (O que é, FAQ)</div>
+          </div>
+        </div>
+
+        <!-- Crimson Accent Primary -->
+        <div data-copy-hex="#DC2626"
+          class="p-6 bg-crimson-600 text-white flex flex-col justify-between min-h-[260px] cursor-pointer hover:bg-crimson-700 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-black/20 text-white">Accent Primary</span>
+            <span data-copy-feedback class="text-[10px] font-mono text-white">AA 4.8:1 (c/ #FFF)</span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-display font-bold text-lg">Signal Crimson</div>
+            <div class="font-mono text-xs text-white/90">#DC2626 · rgb(220,38,38)</div>
+            <div class="font-mono text-[11px] text-white/80">hsl(0, 72%, 51%)</div>
+            <div class="text-[11px] text-white/85 pt-2 border-t border-white/20">CTAs, beam cônico, badges ativos, bordas em foco</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary & Contextual Tokens + Opacity + Gradient Participation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-steel-300 bg-white">
+        <!-- Detailed Token Matrix -->
+        <div class="lg:col-span-8 p-6 md:p-8 overflow-x-auto">
+          <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500 mb-4">Regras Contextuais &amp; Contraste</h3>
+          <table class="w-full text-left font-mono text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-steel-300 text-steel-500 uppercase">
+                <th class="py-2.5 pr-4">Token</th>
+                <th class="py-2.5 pr-4">Hex / RGB / HSL</th>
+                <th class="py-2.5 pr-4">Papel</th>
+                <th class="py-2.5 pr-4">Uso Contextual</th>
+                <th class="py-2.5">Contraste</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-steel-200 text-steel-700">
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-steel-950 flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-white border border-steel-300 inline-block"></span>Surface White</td>
+                <td class="py-2.5 pr-4">#FFFFFF · 255,255,255 · 0,0%,100%</td>
+                <td class="py-2.5 pr-4">Neutral</td>
+                <td class="py-2.5 pr-4">Cards claros, inputs, modal</td>
+                <td class="py-2.5 text-steel-950 font-semibold">AAA 18.8:1</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-steel-950 flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-steel-300 inline-block"></span>Border Light</td>
+                <td class="py-2.5 pr-4">#D4D4D8 · 212,212,216 · 240,5%,84%</td>
+                <td class="py-2.5 pr-4">Decorative</td>
+                <td class="py-2.5 pr-4">Divisórias, grid 12-col, disabled</td>
+                <td class="py-2.5">UI 3:1</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-steel-950 flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-steel-600 inline-block"></span>Steel Muted</td>
+                <td class="py-2.5 pr-4">#52525B · 82,82,91 · 240,5%,34%</td>
+                <td class="py-2.5 pr-4">Neutral Text</td>
+                <td class="py-2.5 pr-4">Parágrafos sobre fundo claro</td>
+                <td class="py-2.5 text-steel-950 font-semibold">AAA 7.4:1</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-steel-950 flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-crimson-700 inline-block"></span>Crimson Deep</td>
+                <td class="py-2.5 pr-4">#B91C1C · 185,28,28 · 0,74%,42%</td>
+                <td class="py-2.5 pr-4">Accent Hover</td>
+                <td class="py-2.5 pr-4">Hover/Active CTA; texto vermelho no claro</td>
+                <td class="py-2.5 text-crimson-700 font-semibold">AA 6.5:1</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-steel-950 flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-crimson-500 inline-block"></span>Crimson Bright</td>
+                <td class="py-2.5 pr-4">#EF4444 · 239,68,68 · 0,84%,60%</td>
+                <td class="py-2.5 pr-4">Accent Dark</td>
+                <td class="py-2.5 pr-4">Destaques e ícones sobre #0A0A0B</td>
+                <td class="py-2.5 text-crimson-600 font-semibold">AA 5.4:1</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-steel-950 flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-green-600 inline-block"></span>Feedback OK</td>
+                <td class="py-2.5 pr-4">#16A34A · 22,163,74 · 142,76%,36%</td>
+                <td class="py-2.5 pr-4">Feedback</td>
+                <td class="py-2.5 pr-4">Confirmações e status operacional</td>
+                <td class="py-2.5">AA 4.6:1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Opacity Scale & Gradients -->
+        <div class="lg:col-span-4 p-6 md:p-8 space-y-6 bg-[#F1F1F2]/50">
+          <div>
+            <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500 mb-3">Variantes de Opacidade (Crimson)</h3>
+            <div class="grid grid-cols-4 gap-2 text-center font-mono text-[10px]">
+              <div><div class="h-10 rounded bg-crimson-600/10 border border-crimson-600/20 mb-1"></div>10%</div>
+              <div><div class="h-10 rounded bg-crimson-600/25 border border-crimson-600/30 mb-1"></div>25%</div>
+              <div><div class="h-10 rounded bg-crimson-600/60 mb-1"></div>60%</div>
+              <div><div class="h-10 rounded bg-crimson-600 mb-1"></div>100%</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500 mb-3">Participação em Gradientes</h3>
+            <div class="space-y-2.5">
+              <div class="h-11 rounded-lg border border-white/10 flex items-center px-3 font-mono text-[11px] text-white"
+                style="background: radial-gradient(ellipse at 30% 50%, rgba(220,38,38,0.45), #0A0A0B 72%);">
+                Aura Hero / Preço (Radial Glow)
+              </div>
+              <div class="h-11 rounded-lg flex items-center px-3 font-mono text-[11px] text-white"
+                style="background: linear-gradient(120deg, #0A0A0B 0%, #1C1C20 55%, #B91C1C 100%);">
+                Obsidian → Crimson Beam Gradient
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. UI COMPONENTS (BUTTONS, INPUTS, CARDS, NAV, SECTIONS, MODAL...)  -->
+    <!-- =================================================================== -->
+    <section id="components" class="border-b border-steel-300 bg-grid-light">
+      <div class="p-8 md:p-12 border-b border-steel-300 flex flex-wrap justify-between items-end gap-4 backdrop-blur-sm bg-[#F1F1F2]/80">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-crimson-700 font-semibold block mb-2">03 / UI Elements</span>
+          <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-steel-950">Componentes Interativos</h2>
+        </div>
+        <span class="text-xs font-mono uppercase tracking-widest text-steel-500">Buttons · Inputs · Cards · Navbars · Modals · Badges · Tooltips</span>
+      </div>
+
+      <!-- Row 1: Buttons & Inputs -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-steel-300 border-b border-steel-300">
+        <!-- Buttons -->
+        <div class="p-8 md:p-12 bg-white/75 space-y-8">
+          <div>
+            <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500 mb-5">Buttons &amp; Interactive States</h3>
+            <div class="flex flex-wrap gap-4 items-center">
+              <button type="button" class="btn-beam">
+                <span>Matricule-se Agora</span>
+                <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+              </button>
+              <button type="button" class="btn-beam btn-beam-dark">
+                <span>Obsidian Beam</span>
+              </button>
+              <button type="button"
+                class="px-6 py-3.5 border border-crimson-600 text-crimson-700 rounded-full text-xs font-mono font-semibold uppercase tracking-widest hover:bg-crimson-600 hover:text-white transition-all">
+                Outline Red
+              </button>
+              <button type="button"
+                class="w-11 h-11 rounded-full border border-steel-300 bg-white text-steel-900 flex items-center justify-center hover:border-crimson-600 hover:text-crimson-600 transition-all"
+                aria-label="Ação de ícone">
+                <iconify-icon icon="solar:bolt-linear" class="text-xl"></iconify-icon>
+              </button>
+              <button type="button" disabled
+                class="px-5 py-3 rounded-full bg-steel-200 text-steel-400 text-xs font-mono uppercase tracking-wider cursor-not-allowed">
+                Disabled
+              </button>
+            </div>
+          </div>
+
+          <!-- Badges & Tooltips -->
+          <div class="pt-6 border-t border-steel-200 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500 mb-4">Badges</h3>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimson-600/10 border border-crimson-600/30 text-crimson-700 font-mono text-[11px] font-semibold uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-crimson-600"></span>Plataforma
+                </span>
+                <span class="px-2.5 py-1 rounded bg-obsidian-950 text-white font-mono text-[11px] uppercase">22 Cursos</span>
+                <span class="px-2.5 py-1 rounded bg-crimson-600 text-white font-mono text-[11px] font-semibold uppercase">Novo</span>
+                <span class="px-2.5 py-1 rounded-full border border-steel-400 text-steel-700 font-mono text-[11px] uppercase">OpenDSS</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500 mb-4">Tooltips (Hover / Focus)</h3>
+              <div class="flex flex-wrap gap-3">
+                <div class="ra-tooltip-wrap">
+                  <button type="button"
+                    class="px-4 py-2 rounded-lg border border-steel-300 bg-white text-xs font-mono text-steel-900 hover:border-crimson-600 transition-colors">
+                    py-dss-interface
+                  </button>
+                  <span class="ra-tooltip" role="tooltip">100k+ downloads open-source</span>
+                </div>
+                <div class="ra-tooltip-wrap">
+                  <button type="button"
+                    class="px-4 py-2 rounded-lg bg-obsidian-950 text-xs font-mono text-white hover:bg-crimson-600 transition-colors">
+                    BDGD2OpenDSS
+                  </button>
+                  <span class="ra-tooltip" role="tooltip">Conversão BDGD → OpenDSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inputs -->
+        <div class="p-8 md:p-12 bg-[#F1F1F2]/80 space-y-6">
+          <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500">Inputs (Onyx Animated Line)</h3>
+
+          <!-- Standard Onyx Input -->
+          <div class="relative group max-w-md">
+            <label for="ds-input-search" class="block text-xs font-mono uppercase tracking-wider text-steel-600 mb-2">Buscar trilha ou curso</label>
+            <div class="relative">
+              <input id="ds-input-search" type="text" placeholder="Ex.: Fluxo de Potência Temporal, BDGD..."
+                class="w-full bg-white border border-steel-300 text-steel-950 px-4 py-3 pr-11 rounded-md outline-none focus:border-crimson-600 transition-colors font-mono text-sm placeholder:text-steel-400" />
+              <div class="absolute bottom-0 left-0 h-[2px] bg-crimson-600 w-0 group-focus-within:w-full group-hover:w-full transition-all duration-500"></div>
+              <iconify-icon icon="solar:magnifer-linear" class="absolute right-3.5 top-3.5 text-lg text-steel-400 group-focus-within:text-crimson-600 transition-colors"></iconify-icon>
+            </div>
+          </div>
+
+          <!-- Error & Disabled states -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
+            <div>
+              <label for="ds-input-error" class="block text-[11px] font-mono uppercase text-crimson-700 mb-1.5">Estado de Erro</label>
+              <input id="ds-input-error" type="email" value="email-invalido"
+                class="w-full bg-crimson-50/70 border border-crimson-600 text-steel-950 px-3.5 py-2.5 rounded-md font-mono text-xs outline-none" />
+              <span class="block text-[11px] text-crimson-700 mt-1">Informe um e-mail válido.</span>
+            </div>
+            <div>
+              <label for="ds-input-disabled" class="block text-[11px] font-mono uppercase text-steel-400 mb-1.5">Desabilitado</label>
+              <input id="ds-input-disabled" type="text" value="Somente leitura" disabled
+                class="w-full bg-steel-200/80 border border-steel-300 text-steel-400 px-3.5 py-2.5 rounded-md font-mono text-xs cursor-not-allowed" />
+            </div>
+          </div>
+
+          <!-- Modal Trigger Box -->
+          <div class="pt-4 border-t border-steel-300 flex items-center justify-between max-w-md">
+            <div>
+              <div class="text-xs font-mono font-bold uppercase text-steel-800">Modal Interativo</div>
+              <div class="text-xs text-steel-500">Backdrop blur + foco + tecla Escape</div>
+            </div>
+            <button type="button" onclick="document.getElementById('ra-open-modal').click()"
+              class="px-4 py-2 rounded-lg bg-obsidian-950 text-white text-xs font-mono uppercase tracking-wider hover:bg-crimson-600 transition-colors">
+              Abrir Modal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Cards (Light Flashlight + Dark Obsidian Trail Card) & Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-steel-300 border-b border-steel-300">
+        <!-- Cards Showcase -->
+        <div class="p-8 md:p-12 bg-white space-y-6">
+          <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500">Flashlight Cards (Light &amp; Obsidian)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Light Glow Card -->
+            <div class="glow-card bg-[#F1F1F2] border border-steel-300 hover:border-crimson-600/60 rounded-xl p-6 flex flex-col justify-between min-h-[200px]">
+              <div class="w-10 h-10 rounded-lg bg-crimson-600/10 border border-crimson-600/25 flex items-center justify-center relative z-10">
+                <iconify-icon icon="solar:code-square-bold-duotone" class="text-2xl text-crimson-600"></iconify-icon>
+              </div>
+              <div class="relative z-10 mt-6">
+                <div class="font-semibold text-steel-950 text-sm">Automação Python</div>
+                <p class="text-xs text-steel-600 mt-1">Passe o cursor para ver o feixe radial vermelho.</p>
+              </div>
+            </div>
+
+            <!-- Dark Obsidian Trail Card -->
+            <div class="glow-card glow-card-dark bg-obsidian-950 border border-white/10 hover:border-crimson-500/70 rounded-xl p-6 flex flex-col justify-between min-h-[200px] text-white">
+              <div class="flex items-center gap-3 relative z-10">
+                <span class="w-8 h-8 rounded-lg bg-crimson-600/20 border border-crimson-500/40 text-crimson-500 font-mono text-xs font-bold flex items-center justify-center">01</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-steel-400">Trilha Dark</span>
+              </div>
+              <div class="relative z-10 mt-5">
+                <div class="font-semibold text-sm text-white">OpenDSS <span class="text-crimson-500">| Fundamentos</span></div>
+                <p class="text-xs text-steel-400 mt-1">Cartão padrão para dobras escuras e grade de cursos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion & Navbar Blueprints -->
+        <div class="p-8 md:p-12 bg-[#F1F1F2] space-y-6">
+          <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-steel-500">Accordion (FAQ) &amp; Navbar Preview</h3>
+
+          <!-- Embedded Dark Sticky Navbar Spec -->
+          <div class="rounded-xl bg-obsidian-950 border border-white/10 px-4 py-3 flex items-center justify-between text-white">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded bg-crimson-600 text-[10px] font-mono font-bold flex items-center justify-center">RA</span>
+              <span class="text-xs font-semibold">Radatz Academy BR</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-[11px] font-mono text-steel-400">
+              <span class="text-white">Trilhas</span>
+              <span>Depoimentos</span>
+              <span>Preço</span>
+              <span>FAQ</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-crimson-600 text-[10px] font-mono font-semibold uppercase">Matricule-se</span>
+          </div>
+
+          <!-- Interactive FAQ Component -->
+          <div class="space-y-2.5">
+            <div class="ra-faq-item open">
+              <button type="button" class="ra-faq-q w-full flex items-center justify-between px-5 py-3.5 text-left text-sm font-semibold text-steel-950" aria-expanded="true">
+                <span>Como funciona a arquitetura de seções alternadas?</span>
+                <span class="ra-faq-plus text-xl font-light text-steel-500 transition-transform duration-300">+</span>
+              </button>
+              <div class="ra-faq-a text-xs text-steel-600 leading-relaxed">
+                As dobras alternam entre fundos Obsidian (<code>#0A0A0B</code>) para alto impacto e cinza arquitetural (<code>#F1F1F2</code>) para leitura editorial confortável, unificados pelo vermelho Crimson (<code>#DC2626</code>).
+              </div>
+            </div>
+            <div class="ra-faq-item">
+              <button type="button" class="ra-faq-q w-full flex items-center justify-between px-5 py-3.5 text-left text-sm font-semibold text-steel-950" aria-expanded="false">
+                <span>O site final depende de Tailwind CDN ou scripts externos?</span>
+                <span class="ra-faq-plus text-xl font-light text-steel-500 transition-transform duration-300">+</span>
+              </button>
+              <div class="ra-faq-a text-xs text-steel-600 leading-relaxed">
+                Não. A pasta <code>public/</code> publicada na Cloudflare usa CSS compilado à mão, fontes locais <code>.woff2</code> e SVGs inline — zero dependência de CDNs externos.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Sections Blueprint (Light vs Dark Architectural Bands) -->
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="p-8 md:p-10 bg-[#F1F1F2] bg-grid-light border-b md:border-b-0 md:border-r border-steel-300">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-crimson-700 font-semibold">Section Pattern A · Light Architectural</span>
+          <h4 class="font-display text-xl font-bold text-steel-950 mt-2">Leitura Editorial &amp; Provas Sociais</h4>
+          <p class="text-sm text-steel-600 mt-2">Base <code>#F1F1F2</code> ou <code>#E6E6E8</code>, cards brancos com borda <code>#D4D4D8</code> e detalhes em vermelho profundo <code>#B91C1C</code>.</p>
+        </div>
+        <div class="p-8 md:p-10 bg-obsidian-950 bg-grid-dark text-white relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full blur-3xl pointer-events-none"
+            style="background: radial-gradient(circle, rgba(220,38,38,0.25), transparent 70%);"></div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-crimson-500 font-semibold relative z-10">Section Pattern B · Obsidian Technical</span>
+          <h4 class="font-display text-xl font-bold text-white mt-2 relative z-10">Hero, Trilhas, Professor &amp; Preço</h4>
+          <p class="text-sm text-steel-400 mt-2 relative z-10">Base <code>#0A0A0B</code>, cards <code>#141416</code>, borda <code>#2A2A30</code>, aura radial vermelha e CTAs com feixe animado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. ICONOGRAFIA                                                      -->
+    <!-- =================================================================== -->
+    <section id="icons" class="border-b border-steel-300 bg-white">
+      <div class="p-8 md:p-12 border-b border-steel-300 bg-[#F1F1F2]/70 flex flex-wrap justify-between items-end gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-crimson-700 font-semibold block mb-2">04 / Assets</span>
+          <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-steel-950">Iconografia</h2>
+        </div>
+        <span class="text-xs font-mono text-steel-500">Solar Icon Set (Vitrine) · Inline SVG 24px stroke 1.75 (Produção)</span>
+      </div>
+
+      <div class="p-8 md:p-12 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-4">
+        <div class="aspect-square bg-[#F1F1F2] border border-steel-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-crimson-600 hover:bg-obsidian-950 hover:text-white transition-all duration-300 group">
+          <iconify-icon icon="solar:bolt-linear" class="text-2xl text-steel-700 group-hover:text-crimson-500 group-hover:scale-110 transition-all"></iconify-icon>
+          <span class="text-[10px] font-mono text-steel-500 group-hover:text-steel-300">Potência</span>
+        </div>
+        <div class="aspect-square bg-[#F1F1F2] border border-steel-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-crimson-600 hover:bg-obsidian-950 hover:text-white transition-all duration-300 group">
+          <iconify-icon icon="solar:code-linear" class="text-2xl text-steel-700 group-hover:text-crimson-500 group-hover:scale-110 transition-all"></iconify-icon>
+          <span class="text-[10px] font-mono text-steel-500 group-hover:text-steel-300">Python</span>
+        </div>
+        <div class="aspect-square bg-[#F1F1F2] border border-steel-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-crimson-600 hover:bg-obsidian-950 hover:text-white transition-all duration-300 group">
+          <iconify-icon icon="solar:play-circle-linear" class="text-2xl text-steel-700 group-hover:text-crimson-500 group-hover:scale-110 transition-all"></iconify-icon>
+          <span class="text-[10px] font-mono text-steel-500 group-hover:text-steel-300">Aulas</span>
+        </div>
+        <div class="aspect-square bg-[#F1F1F2] border border-steel-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-crimson-600 hover:bg-obsidian-950 hover:text-white transition-all duration-300 group">
+          <iconify-icon icon="solar:pen-new-square-linear" class="text-2xl text-steel-700 group-hover:text-crimson-500 group-hover:scale-110 transition-all"></iconify-icon>
+          <span class="text-[10px] font-mono text-steel-500 group-hover:text-steel-300">Lousa</span>
+        </div>
+        <div class="aspect-square bg-[#F1F1F2] border border-steel-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-crimson-600 hover:bg-obsidian-950 hover:text-white transition-all duration-300 group">
+          <iconify-icon icon="solar:settings-linear" class="text-2xl text-steel-700 group-hover:text-crimson-500 group-hover:scale-110 transition-all"></iconify-icon>
+          <span class="text-[10px] font-mono text-steel-500 group-hover:text-steel-300">Simulação</span>
+        </div>
+        <div class="aspect-square bg-[#F1F1F2] border border-steel-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-crimson-600 hover:bg-obsidian-950 hover:text-white transition-all duration-300 group">
+          <iconify-icon icon="solar:users-group-rounded-linear" class="text-2xl text-steel-700 group-hover:text-crimson-500 group-hover:scale-110 transition-all"></iconify-icon>
+          <span class="text-[10px] font-mono text-steel-500 group-hover:text-steel-300">Grupo</span>
+        </div>
+        <div class="aspect-square bg-[#F1F1F2] border border-steel-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-crimson-600 hover:bg-obsidian-950 hover:text-white transition-all duration-300 group">
+          <iconify-icon icon="solar:database-linear" class="text-2xl text-steel-700 group-hover:text-crimson-500 group-hover:scale-110 transition-all"></iconify-icon>
+          <span class="text-[10px] font-mono text-steel-500 group-hover:text-steel-300">BDGD</span>
+        </div>
+        <div class="aspect-square bg-[#F1F1F2] border border-steel-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-crimson-600 hover:bg-obsidian-950 hover:text-white transition-all duration-300 group">
+          <iconify-icon icon="solar:verified-check-linear" class="text-2xl text-steel-700 group-hover:text-crimson-500 group-hover:scale-110 transition-all"></iconify-icon>
+          <span class="text-[10px] font-mono text-steel-500 group-hover:text-steel-300">Certificado</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. ANIMAÇÕES & MOTION LABORATORY                                    -->
+    <!-- =================================================================== -->
+    <section id="motion" class="bg-obsidian-950 text-white relative overflow-hidden">
+      <div class="absolute inset-0 bg-grid-dark bg-grid-animated opacity-70 pointer-events-none"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[300px] blur-3xl pointer-events-none"
+        style="background: radial-gradient(ellipse, rgba(220,38,38,0.18), transparent 68%);"></div>
+
+      <div class="relative z-10 p-8 md:p-12 border-b border-white/10 flex flex-wrap justify-between items-end gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-crimson-500 font-semibold block mb-2">05 / Motion Physics</span>
+          <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-white">Animações &amp; Cinética</h2>
+        </div>
+        <span class="text-xs font-mono text-steel-400">cubic-bezier(0.16, 1, 0.3, 1) · prefers-reduced-motion safe</span>
+      </div>
+
+      <div class="relative z-10 p-8 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-white/10">
+        <div class="glow-card glow-card-dark bg-obsidian-900 border border-white/10 rounded-xl p-6 reveal">
+          <div class="text-xs font-mono text-crimson-500 uppercase mb-2">01 · Entrance</div>
+          <h3 class="font-semibold text-base mb-2">Scroll Blur-Up &amp; Reveal</h3>
+          <p class="text-xs text-steel-400 leading-relaxed">Classes <code>.animate-on-scroll</code> e <code>.reveal</code> acionadas via <code>IntersectionObserver</code> com stagger de 100–300ms.</p>
+        </div>
+        <div class="glow-card glow-card-dark bg-obsidian-900 border border-white/10 rounded-xl p-6 reveal delay-100">
+          <div class="text-xs font-mono text-crimson-500 uppercase mb-2">02 · Pointer Glow</div>
+          <h3 class="font-semibold text-base mb-2">Flashlight Radial Tracking</h3>
+          <p class="text-xs text-steel-400 leading-relaxed">Variáveis CSS <code>--mouse-x</code> e <code>--mouse-y</code> projetam um halo vermelho suave acompanhando o cursor.</p>
+        </div>
+        <div class="glow-card glow-card-dark bg-obsidian-900 border border-white/10 rounded-xl p-6 reveal delay-200">
+          <div class="text-xs font-mono text-crimson-500 uppercase mb-2">03 · Kinetic CTA</div>
+          <h3 class="font-semibold text-base mb-2">Beam Shimmer &amp; Conic Ring</h3>
+          <p class="text-xs text-steel-400 leading-relaxed">Botões <code>.btn-beam</code> e <code>.beam-ring</code> combinam varredura luminosa no hover com elevação tátil.</p>
+        </div>
+      </div>
+
+      <!-- Kinetic Outline Marquee -->
+      <div class="relative z-10 py-14 overflow-hidden">
+        <div class="marquee-container">
+          <div class="marquee-content items-center">
+            <span class="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter text-outline-dark mx-8">Radatz</span>
+            <iconify-icon icon="solar:bolt-bold" class="text-3xl text-crimson-600 mx-4"></iconify-icon>
+            <span class="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter text-white mx-8">Academy</span>
+            <iconify-icon icon="solar:code-bold" class="text-3xl text-crimson-600 mx-4"></iconify-icon>
+            <span class="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter text-outline-dark mx-8">OpenDSS</span>
+            <iconify-icon icon="solar:star-fall-linear" class="text-3xl text-crimson-600 mx-4 animate-spin-slow"></iconify-icon>
+          </div>
+          <div class="marquee-content items-center" aria-hidden="true">
+            <span class="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter text-outline-dark mx-8">Radatz</span>
+            <iconify-icon icon="solar:bolt-bold" class="text-3xl text-crimson-600 mx-4"></iconify-icon>
+            <span class="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter text-white mx-8">Academy</span>
+            <iconify-icon icon="solar:code-bold" class="text-3xl text-crimson-600 mx-4"></iconify-icon>
+            <span class="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter text-outline-dark mx-8">OpenDSS</span>
+            <iconify-icon icon="solar:star-fall-linear" class="text-3xl text-crimson-600 mx-4 animate-spin-slow"></iconify-icon>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-obsidian-950 text-steel-400 border-t border-white/10 py-12 px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded bg-crimson-600 text-white font-mono text-xs font-bold flex items-center justify-center">RA</span>
+          <div>
+            <div class="text-white font-display font-bold tracking-tight text-sm">Radatz Academy BR</div>
+            <div class="text-[11px] font-mono text-steel-500">Design System v1.0 · Obsidian / Steel / Crimson</div>
+          </div>
+        </div>
+        <div class="text-xs font-mono uppercase tracking-widest text-steel-500">
+          Referência visual · não publicada em produção
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- INTERACTIVE DEMO MODAL -->
+  <div id="ra-demo-modal" class="ra-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ra-modal-title" aria-hidden="true">
+    <div class="ra-modal-dialog">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-crimson-700 font-semibold">UI Component · Modal</span>
+          <h3 id="ra-modal-title" class="font-display text-xl font-bold text-steel-950 mt-1">Radatz Academy BR — Modal</h3>
+        </div>
+        <button type="button" data-close-modal aria-label="Fechar modal"
+          class="w-8 h-8 rounded-full border border-steel-300 flex items-center justify-center text-steel-600 hover:border-crimson-600 hover:text-crimson-600 transition-colors">
+          ✕
+        </button>
+      </div>
+      <p class="text-sm text-steel-600 leading-relaxed mb-6">
+        Este modal demonstra o tratamento de foco, backdrop blur em Obsidian, barra superior em Crimson e fechamento via botão, clique externo ou tecla <code>Escape</code>.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button type="button" data-close-modal
+          class="px-4 py-2 rounded-full border border-steel-300 text-xs font-mono uppercase text-steel-700 hover:border-steel-950 transition-colors">
+          Fechar
+        </button>
+        <button type="button" data-close-modal class="btn-beam !py-2 !px-5 !text-xs">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="academy-design-system.js" defer></script>
+</body>
+
+</html>
