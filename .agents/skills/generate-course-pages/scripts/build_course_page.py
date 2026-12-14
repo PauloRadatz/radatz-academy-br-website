@@ -246,7 +246,7 @@ def render_course_html(
     )
 
     e = html.escape
-    area_word = (csv_row.get("Area") or entry["trail_badge"].split("·")[0]).strip()
+    area_word = (entry.get("outline_label") or csv_row.get("Area") or entry["trail_badge"].split("·")[0]).strip()
     watermark_word = area_word.upper()
 
     # 1. Cover 3D Kinetic Card Stack (or clean fallback card if cover missing)
@@ -560,7 +560,31 @@ def link_course_in_home(entry: dict) -> bool:
     home_file = PUBLIC_DIR / "index.html"
     content = home_file.read_text(encoding="utf-8")
     target_text = entry["home_title"]
-    href = f"/cursos/{entry['slug']}/"
+    slug = entry["slug"]
+    href = f"/cursos/{slug}/"
+
+    # 1. Visual course card format (<article ... data-course-slug="slug">)
+    card_pattern = re.compile(
+        rf'<article class="trail-course-card is-static glow-card" data-course-slug="{re.escape(slug)}"(?P<attrs>[^>]*)>'
+        rf'(?P<inner>.*?<h3 class="trail-course-title">.*?</h3>)'
+        rf'(?:\s*<span class="trail-course-status">[^<]*</span>)?'
+        rf'(?P<tail>\s*</div>\s*)</article>',
+        re.DOTALL,
+    )
+    if f'href="{href}" data-course-slug="{slug}"' in content:
+        return False
+    m = card_pattern.search(content)
+    if m:
+        replacement = (
+            f'<a class="trail-course-card glow-card" href="{href}" data-course-slug="{slug}"{m.group("attrs")}>'
+            f'{m.group("inner")}\n'
+            f'                  <span class="trail-course-arrow" aria-hidden="true">→</span>'
+            f'{m.group("tail")}</a>'
+        )
+        home_file.write_text(content[:m.start()] + replacement + content[m.end():], encoding="utf-8")
+        return True
+
+    # 2. Legacy <li> fallback
     linked_li = f'<li><a class="trail-course-link" href="{href}">{html.escape(target_text)}</a></li>'
     plain_li = f"<li>{html.escape(target_text)}</li>"
 
@@ -569,7 +593,7 @@ def link_course_in_home(entry: dict) -> bool:
     if plain_li in content:
         home_file.write_text(content.replace(plain_li, linked_li, 1), encoding="utf-8")
         return True
-    print(f"WARN: Could not locate {plain_li!r} in public/index.html", file=sys.stderr)
+    print(f"WARN: Could not locate course {slug!r} ({target_text!r}) in public/index.html", file=sys.stderr)
     return False
 
 

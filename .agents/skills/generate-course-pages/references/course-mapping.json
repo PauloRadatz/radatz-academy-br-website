@@ -184,7 +184,8 @@
       "trail_breadcrumb": "Trilha 7 — BDGD",
       "trail_badge": "OpenDSS · BDGD",
       "home_title": "bdgd2opendss: Conversão BDGD para Modelo OpenDSS",
-      "cover": "bdgd2opendss.png"
+      "cover": "bdgd2opendss.png",
+      "outline_label": "BDGD"
     },
     {
       "course_id": "bdgd_consumidor",
@@ -193,7 +194,8 @@
       "trail_breadcrumb": "Trilha 7 — BDGD",
       "trail_badge": "OpenDSS · BDGD",
       "home_title": "Modelagem de Consumidores da BDGD no OpenDSS",
-      "cover": "consumidores.png"
+      "cover": "consumidores.png",
+      "outline_label": "BDGD"
     },
     {
       "course_id": "ajuste_energia",
@@ -202,7 +204,8 @@
       "trail_breadcrumb": "Trilha 7 — BDGD",
       "trail_badge": "OpenDSS · BDGD",
       "home_title": "Modelo Anual do Alimentador e Ajuste de Energia no OpenDSS",
-      "cover": "energia.png"
+      "cover": "energia.png",
+      "outline_label": "BDGD"
     }
   ]
 }
