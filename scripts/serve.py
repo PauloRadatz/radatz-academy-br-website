@@ -80,6 +80,7 @@ def match_headers(
 class CloudflareStaticHandler(http.server.SimpleHTTPRequestHandler):
     redirects: list[tuple[str, str, int]] = []
     header_blocks: list[tuple[str, list[tuple[str, str]]]] = []
+    disable_cache: bool = True
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(PUBLIC_DIR), **kwargs)
@@ -87,7 +88,11 @@ class CloudflareStaticHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self) -> None:
         parsed = urllib.parse.urlsplit(self.path)
         for name, value in match_headers(parsed.path, self.header_blocks):
+            if self.disable_cache and name.lower() == "cache-control":
+                continue
             self.send_header(name, value)
+        if self.disable_cache:
+            self.send_header("Cache-Control", "no-store, must-revalidate")
         super().end_headers()
 
     def _find_redirect(self, req_path: str) -> tuple[str, int] | None:
@@ -185,10 +190,16 @@ def main() -> None:
     )
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="Port number (default: 8000)")
+    parser.add_argument(
+        "--prod-cache",
+        action="store_true",
+        help="Apply Cache-Control headers from public/_headers instead of no-store",
+    )
     args = parser.parse_args()
 
     CloudflareStaticHandler.redirects = load_redirects(PUBLIC_DIR / "_redirects")
     CloudflareStaticHandler.header_blocks = load_headers(PUBLIC_DIR / "_headers")
+    CloudflareStaticHandler.disable_cache = not args.prod_cache
 
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer((args.host, args.port), CloudflareStaticHandler) as httpd:

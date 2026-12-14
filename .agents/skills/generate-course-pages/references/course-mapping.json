@@ -1,0 +1,208 @@
+{
+  "defaults": {
+    "csv_path": "G:\\My Drive\\RadatzAcademyBR\\02-marketing\\01-Franco_Paulo\\knowledge_base\\lista_cursos_atualizada.csv",
+    "md_dir": "G:\\My Drive\\RadatzAcademyBR\\02-marketing\\01-Franco_Paulo\\knowledge_base",
+    "capas_dir": "G:\\My Drive\\RadatzAcademyBR\\Capas",
+    "asset_version": "3"
+  },
+  "courses": [
+    {
+      "course_id": "fundamentos_opendss",
+      "slug": "fundamentos-opendss",
+      "trail_number": 1,
+      "trail_breadcrumb": "Trilha 1 — OpenDSS | Fundamentos e Essenciais",
+      "trail_badge": "OpenDSS · Fundamentos e Essenciais",
+      "home_title": "Fundamentos do OpenDSS",
+      "cover": "fundamentos.png"
+    },
+    {
+      "course_id": "simulacao_fluxo_potencia_estatico",
+      "slug": "fluxo-de-potencia-estatico",
+      "trail_number": 1,
+      "trail_breadcrumb": "Trilha 1 — OpenDSS | Fundamentos e Essenciais",
+      "trail_badge": "OpenDSS · Fundamentos e Essenciais",
+      "home_title": "Simulações de Fluxo de Potência Estático",
+      "cover": "snapshot.png"
+    },
+    {
+      "course_id": "py_dss_interface",
+      "slug": "py-dss-interface",
+      "trail_number": 1,
+      "trail_breadcrumb": "Trilha 1 — OpenDSS | Fundamentos e Essenciais",
+      "trail_badge": "OpenDSS · Fundamentos e Essenciais",
+      "home_title": "py-dss-interface: Controle e Automação do OpenDSS com Python",
+      "cover": "py-dss-interface.png"
+    },
+    {
+      "course_id": "simulacao_fluxo_potencia_temporal",
+      "slug": "fluxo-de-potencia-temporal",
+      "trail_number": 2,
+      "trail_breadcrumb": "Trilha 2 — OpenDSS | Modos de Simulação",
+      "trail_badge": "OpenDSS · Modos de Simulação",
+      "home_title": "Simulações de Fluxo de Potência Temporal",
+      "cover": "temporal.png"
+    },
+    {
+      "course_id": "modelagem_fonte_equivalente",
+      "slug": "fonte-equivalente",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Fonte Equivalente",
+      "cover": "fonte_equivalente.png"
+    },
+    {
+      "course_id": "linhas_aereas",
+      "slug": "linhas-aereas",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Linhas Aéreas",
+      "cover": "line.png"
+    },
+    {
+      "course_id": "modelagem_cargas",
+      "slug": "cargas",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Cargas",
+      "cover": "load.png"
+    },
+    {
+      "course_id": "transformadores_fundamentos",
+      "slug": "transformadores",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Transformadores",
+      "cover": "transformer_1.png"
+    },
+    {
+      "course_id": "modelagem_reguladores",
+      "slug": "reguladores-de-tensao",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Reguladores de Tensão",
+      "cover": "regulador.png"
+    },
+    {
+      "course_id": "modelagem_bancos_capacitores",
+      "slug": "bancos-de-capacitores",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Bancos de Capacitores",
+      "cover": "banco_capacitores.png"
+    },
+    {
+      "course_id": "modelagem_geradores",
+      "slug": "geradores",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Geradores",
+      "cover": "generator.png"
+    },
+    {
+      "course_id": "pvsystem_invcontrol",
+      "slug": "sistemas-fotovoltaicos",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Modelagem de Sistemas Fotovoltaicos",
+      "cover": null
+    },
+    {
+      "course_id": "storage_storagecontroller",
+      "slug": "armazenadores-de-energia",
+      "trail_number": 3,
+      "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
+      "trail_badge": "OpenDSS · Modelagem de Redes",
+      "home_title": "Modelagem de Armazenadores de Energia",
+      "cover": null
+    },
+    {
+      "course_id": "matriz_admitancia_nodal",
+      "slug": "formacao-ybus",
+      "trail_number": 4,
+      "trail_breadcrumb": "Trilha 4 — OpenDSS | Metodologias",
+      "trail_badge": "OpenDSS · Metodologias",
+      "home_title": "Formação da Ybus no OpenDSS",
+      "cover": "ybus.png"
+    },
+    {
+      "course_id": "metodologia_fluxo_potencia",
+      "slug": "metodologia-fluxo-potencia",
+      "trail_number": 4,
+      "trail_breadcrumb": "Trilha 4 — OpenDSS | Metodologias",
+      "trail_badge": "OpenDSS · Metodologias",
+      "home_title": "Metodologia do Fluxo de Potência do OpenDSS",
+      "cover": "fluxodepotencia.png"
+    },
+    {
+      "course_id": "python_sem_misterios",
+      "slug": "python-sem-misterios",
+      "trail_number": 5,
+      "trail_breadcrumb": "Trilha 5 — Ferramentas",
+      "trail_badge": "Ferramentas · Python",
+      "home_title": "Python sem Mistérios",
+      "cover": "python_venv.png"
+    },
+    {
+      "course_id": "intro_python",
+      "slug": "introducao-ao-python",
+      "trail_number": 5,
+      "trail_breadcrumb": "Trilha 5 — Ferramentas",
+      "trail_badge": "Ferramentas · Python",
+      "home_title": "Introdução ao Python",
+      "cover": "intro_python.png"
+    },
+    {
+      "course_id": "pre_requisitos_sistemas_potencia",
+      "slug": "pre-requisitos-sistemas-potencia",
+      "trail_number": 6,
+      "trail_breadcrumb": "Trilha 6 — Educação em Sistemas de Potência",
+      "trail_badge": "Educação · Sistemas de Potência",
+      "home_title": "Pré-Requisitos para Introdução a Sistemas Elétricos de Potência",
+      "cover": "intro_sispot.png"
+    },
+    {
+      "course_id": "circuitos_trifasicos",
+      "slug": "circuitos-trifasicos",
+      "trail_number": 6,
+      "trail_breadcrumb": "Trilha 6 — Educação em Sistemas de Potência",
+      "trail_badge": "Educação · Sistemas de Potência",
+      "home_title": "Circuitos Trifásicos Equilibrados e Desequilibrados",
+      "cover": "circuitos_3phs.png"
+    },
+    {
+      "course_id": "bdgd2opendss",
+      "slug": "bdgd2opendss",
+      "trail_number": 7,
+      "trail_breadcrumb": "Trilha 7 — BDGD",
+      "trail_badge": "OpenDSS · BDGD",
+      "home_title": "bdgd2opendss: Conversão BDGD para Modelo OpenDSS",
+      "cover": null
+    },
+    {
+      "course_id": "bdgd_consumidor",
+      "slug": "modelagem-consumidores-bdgd",
+      "trail_number": 7,
+      "trail_breadcrumb": "Trilha 7 — BDGD",
+      "trail_badge": "OpenDSS · BDGD",
+      "home_title": "Modelagem de Consumidores da BDGD no OpenDSS",
+      "cover": null
+    },
+    {
+      "course_id": "ajuste_energia",
+      "slug": "modelo-anual-ajuste-energia",
+      "trail_number": 7,
+      "trail_breadcrumb": "Trilha 7 — BDGD",
+      "trail_badge": "OpenDSS · BDGD",
+      "home_title": "Modelo Anual do Alimentador e Ajuste de Energia no OpenDSS",
+      "cover": null
+    }
+  ]
+}

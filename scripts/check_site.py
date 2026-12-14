@@ -288,7 +288,7 @@ def main() -> int:
         css_text = css_file.read_text(encoding="utf-8")
         for match in re.finditer(r'url\(["\']?([^"\')]+)["\']?\)', css_text):
             target = match.group(1).strip()
-            if target.startswith(("data:", "http://", "https://")):
+            if target.startswith(("data:", "http://", "https://", "#", "%23")):
                 continue
             resolved = resolve_internal_path(target, redirect_sources)
             if resolved is None:

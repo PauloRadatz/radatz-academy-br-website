@@ -14,6 +14,42 @@
     });
   });
 
+  // 1b. Course curriculum module accordion & expand/collapse all toggle
+  const moduleCards = [...document.querySelectorAll(".module-card")];
+  const toggleAllBtn = document.querySelector("[data-toggle-modules]");
+
+  const syncToggleAllLabel = () => {
+    if (!toggleAllBtn || moduleCards.length === 0) return;
+    const allOpen = moduleCards.every((card) => card.classList.contains("is-open"));
+    toggleAllBtn.textContent = allOpen ? "Recolher todos" : "Expandir todos";
+    toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+  };
+
+  moduleCards.forEach((card) => {
+    const trigger = card.querySelector(".module-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", () => {
+      const open = card.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", String(open));
+      syncToggleAllLabel();
+    });
+  });
+
+  if (toggleAllBtn && moduleCards.length > 0) {
+    syncToggleAllLabel();
+    toggleAllBtn.addEventListener("click", () => {
+      const shouldOpen = !moduleCards.every((card) =>
+        card.classList.contains("is-open")
+      );
+      moduleCards.forEach((card) => {
+        card.classList.toggle("is-open", shouldOpen);
+        const trigger = card.querySelector(".module-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", String(shouldOpen));
+      });
+      syncToggleAllLabel();
+    });
+  }
+
   // 2. Sticky header scroll state & mobile navigation drawer
   const header = document.querySelector(".site-header");
   const navToggle = document.querySelector(".nav-toggle");
@@ -60,8 +96,10 @@
     });
   }
 
-  // 3. Active section indicator in header nav
-  const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+  // 3. Active section indicator in header nav & course subnav
+  const navLinks = [
+    ...document.querySelectorAll('.site-nav a[href^="#"], .course-subnav a[href^="#"]'),
+  ];
   if (navLinks.length > 0 && "IntersectionObserver" in window) {
     const sectionToLink = new Map();
     navLinks.forEach((link) => {
@@ -96,6 +134,21 @@
         card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
       });
     });
+  }
+
+  // 4b. Masked Hero Title Reveal (Design System v1.0)
+  const heroTitles = [...document.querySelectorAll("[data-hero-reveal]")];
+  if (heroTitles.length > 0) {
+    if (prefersReducedMotion) {
+      heroTitles.forEach((el) => el.classList.add("reveal-active"));
+    } else {
+      document.documentElement.classList.add("ra-js");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          heroTitles.forEach((el) => el.classList.add("reveal-active"));
+        });
+      });
+    }
   }
 
   // 5. Progressive-enhancement scroll reveal (below-the-fold sections)
