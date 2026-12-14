@@ -112,7 +112,7 @@
       "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
       "trail_badge": "OpenDSS · Modelagem de Redes",
       "home_title": "Modelagem de Sistemas Fotovoltaicos",
-      "cover": null
+      "cover": "pvsystem.png"
     },
     {
       "course_id": "storage_storagecontroller",
@@ -121,7 +121,7 @@
       "trail_breadcrumb": "Trilha 3 — OpenDSS | Modelagem de Redes",
       "trail_badge": "OpenDSS · Modelagem de Redes",
       "home_title": "Modelagem de Armazenadores de Energia",
-      "cover": null
+      "cover": "storage.png"
     },
     {
       "course_id": "matriz_admitancia_nodal",
@@ -184,7 +184,7 @@
       "trail_breadcrumb": "Trilha 7 — BDGD",
       "trail_badge": "OpenDSS · BDGD",
       "home_title": "bdgd2opendss: Conversão BDGD para Modelo OpenDSS",
-      "cover": null
+      "cover": "bdgd2opendss.png"
     },
     {
       "course_id": "bdgd_consumidor",
@@ -193,7 +193,7 @@
       "trail_breadcrumb": "Trilha 7 — BDGD",
       "trail_badge": "OpenDSS · BDGD",
       "home_title": "Modelagem de Consumidores da BDGD no OpenDSS",
-      "cover": null
+      "cover": "consumidores.png"
     },
     {
       "course_id": "ajuste_energia",
@@ -202,7 +202,7 @@
       "trail_breadcrumb": "Trilha 7 — BDGD",
       "trail_badge": "OpenDSS · BDGD",
       "home_title": "Modelo Anual do Alimentador e Ajuste de Energia no OpenDSS",
-      "cover": null
+      "cover": "energia.png"
     }
   ]
 }

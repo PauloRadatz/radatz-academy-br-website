@@ -337,13 +337,14 @@ def render_course_html(
                 </li>"""
                 )
 
+            mod_prefix = "Módulo Opcional" if mod.module_id.upper() == "MOP" else f"Módulo {mod.number or idx}"
             mod_blocks.append(
                 f"""          <article class="module-card glow-card{open_cls}">
             <button type="button" class="module-trigger" aria-expanded="{aria_exp}" aria-controls="mod-{idx}">
               <span class="module-trigger-left">
                 <span class="module-code">{e(mod.module_id)}</span>
                 <span class="module-heading">
-                  <strong>Módulo {mod.number or idx} — {e(mod.title)}</strong>
+                  <strong>{mod_prefix} — {e(mod.title)}</strong>
                   <small>{e(mod_sub)}</small>
                 </span>
               </span>
