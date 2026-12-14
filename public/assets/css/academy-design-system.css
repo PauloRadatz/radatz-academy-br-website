@@ -2033,7 +2033,16 @@ footer.site-footer p {
 
 @media (max-width: 540px) {
   .course-metrics {
-    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    max-width: 100%;
+  }
+
+  .course-metric {
+    padding: 0.68rem 0.45rem;
+  }
+
+  .course-metric strong {
+    font-size: 0.9rem;
   }
 }
 
@@ -2818,7 +2827,7 @@ footer.site-footer p {
 @media (max-width: 768px) {
   section.sec-light,
   section.sec-dark {
-    padding: 4rem 1.25rem;
+    padding: 3.75rem 1.25rem;
   }
 
   .hero {
@@ -2826,8 +2835,90 @@ footer.site-footer p {
     min-height: auto;
   }
 
-  .cta-final {
-    padding: 4rem 1.25rem;
+  .course-hero {
+    padding: 2.75rem 1.25rem 3.25rem;
+  }
+
+  .cta-final,
+  .course-cta-strip {
+    padding: 3.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  section .container {
+    padding-inline: 0;
+  }
+
+  .course-overview-card {
+    padding: 1.45rem 1.25rem;
+  }
+
+  .module-trigger {
+    padding: 1.05rem 1.15rem;
+  }
+
+  .module-trigger-left {
+    gap: 0.7rem;
+  }
+
+  .module-heading strong {
+    font-size: 0.94rem;
+  }
+
+  .course-cover-stack {
+    max-width: 300px;
+    padding: 0 12px 12px 0;
+  }
+
+  .course-cover-layer {
+    inset: 0 12px 12px 0;
+  }
+
+  .course-cover-layer-crimson {
+    transform: translate(12px, 12px);
+  }
+
+  .course-cover-layer-steel {
+    transform: translate(6px, 6px);
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0 1rem;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    font-size: 0.86rem;
+    gap: 0.5rem;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 0.68rem;
+  }
+
+  .course-hero-actions,
+  .course-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .course-hero-actions .btn-primary,
+  .course-hero-actions .beam-ring,
+  .course-cta-actions .btn-primary,
+  .course-cta-actions .beam-ring {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .course-hero-actions .beam-ring-inner,
+  .course-cta-actions .beam-ring-inner {
+    width: 100%;
+    justify-content: center;
   }
 }
 
