@@ -3,7 +3,8 @@
     "csv_path": "G:\\My Drive\\RadatzAcademyBR\\02-marketing\\01-Franco_Paulo\\knowledge_base\\lista_cursos_atualizada.csv",
     "md_dir": "G:\\My Drive\\RadatzAcademyBR\\02-marketing\\01-Franco_Paulo\\knowledge_base",
     "capas_dir": "G:\\My Drive\\RadatzAcademyBR\\Capas",
-    "asset_version": "3"
+    "asset_version": "3",
+    "site_url": "https://radatzacademy.com.br"
   },
   "courses": [
     {

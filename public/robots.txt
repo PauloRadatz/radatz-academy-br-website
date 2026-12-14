@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://radatzacademy.com.br/sitemap.xml

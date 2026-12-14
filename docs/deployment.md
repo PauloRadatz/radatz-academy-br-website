@@ -42,8 +42,10 @@ O repositório inicia em **modo prévia privada / staging** para evitar indexaç
   - Remover `X-Robots-Tag: noindex, nofollow` de `public/_headers`.
   - Remover `<meta name="robots" content="noindex,nofollow">` de `public/index.html` e das páginas de curso (manter em `public/404.html`).
   - Adicionar tags Open Graph e Twitter Card em todas as páginas públicas.
-- [ ] **Opcional após definir o domínio final:**
-  - Adicionar `public/sitemap.xml` e `og:url` / `canonical` com o domínio público final.
+- [x] **Domínio oficial (`https://radatzacademy.com.br`) + SEO completo:**
+  - `public/sitemap.xml` com as 20 URLs canônicas públicas.
+  - `public/robots.txt` apontando para `https://radatzacademy.com.br/sitemap.xml`.
+  - Tags `canonical`, `og:url`, `og:image` e `twitter:image` absolutas em todas as páginas públicas.
 - [ ] **Atualizar links cruzados em `pauloradatz-website`:**
   - Substituir a URL temporária da Radatz Academy BR pela URL final em `pauloradatz-website` (`public/_redirects`, `public/index.html`, `public/pt/index.html`, `public/pt/recursos/index.html`, `public/cursos-proprios/index.html`).
 - [ ] **Revisar links de checkout Hotmart:**
