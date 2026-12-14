@@ -37,11 +37,13 @@ Quando o domínio próprio estiver pronto:
 
 O repositório inicia em **modo prévia privada / staging** para evitar indexação acidental no subdomínio temporário `.workers.dev`. Antes de publicar oficialmente no domínio final:
 
-- [ ] **Liberar indexação nos buscadores:**
+- [x] **Liberar indexação nos buscadores:**
   - Alterar `public/robots.txt` de `Disallow: /` para `Allow: /`.
   - Remover `X-Robots-Tag: noindex, nofollow` de `public/_headers`.
-  - Remover `<meta name="robots" content="noindex,nofollow">` de `public/index.html` (manter em `public/404.html`).
-  - Adicionar `public/sitemap.xml` com as URLs canônicas públicas.
+  - Remover `<meta name="robots" content="noindex,nofollow">` de `public/index.html` e das páginas de curso (manter em `public/404.html`).
+  - Adicionar tags Open Graph e Twitter Card em todas as páginas públicas.
+- [ ] **Opcional após definir o domínio final:**
+  - Adicionar `public/sitemap.xml` e `og:url` / `canonical` com o domínio público final.
 - [ ] **Atualizar links cruzados em `pauloradatz-website`:**
   - Substituir a URL temporária da Radatz Academy BR pela URL final em `pauloradatz-website` (`public/_redirects`, `public/index.html`, `public/pt/index.html`, `public/pt/recursos/index.html`, `public/cursos-proprios/index.html`).
 - [ ] **Revisar links de checkout Hotmart:**

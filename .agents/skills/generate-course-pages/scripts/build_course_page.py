@@ -405,13 +405,23 @@ def render_course_html(
         f'{item}\n          <span class="marquee-dot"></span>' for item in marquee_items_parts
     )
 
+    og_image_path = cover_web_path or "/assets/images/paulo-radatz-professor.jpg"
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="{e(meta_desc)}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Radatz Academy BR">
+  <meta property="og:title" content="{e(title)} — Radatz Academy BR">
+  <meta property="og:description" content="{e(meta_desc)}">
+  <meta property="og:image" content="{e(og_image_path)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{e(title)} — Radatz Academy BR">
+  <meta name="twitter:description" content="{e(meta_desc)}">
+  <meta name="twitter:image" content="{e(og_image_path)}">
   <title>{e(title)} — Radatz Academy BR</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/academy-design-system.css?v={e(asset_version)}">

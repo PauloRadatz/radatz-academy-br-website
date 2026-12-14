@@ -1,6 +1,2 @@
-# Private preview mode — disallow search indexing until public launch.
-# Before going live on the custom domain, replace with:
-#   User-agent: *
-#   Allow: /
 User-agent: *
-Disallow: /
+Allow: /

@@ -1,13 +1,11 @@
 # Cloudflare Workers Static Assets / Pages HTTP response headers.
 # Applied to all static responses served from public/.
-# Note: Remove X-Robots-Tag below before public launch.
 
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  X-Robots-Tag: noindex, nofollow
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
