@@ -52,3 +52,8 @@ O repositório inicia em **modo prévia privada / staging** para evitar indexaç
   - Testar os botões **Quero à vista** (`R$ 997`), **Quero parcelado** (`12x R$ 119`) e **MATRICULE-SE AGORA**.
 - [ ] **Executar validação final:**
   - Rodar `python scripts/check_site.py` e confirmar zero erros.
+
+
+## 5. Recuperar um deploy quando a integração Git estiver desconectada
+
+No Worker existente, abra **Settings → Builds → Manage**. No GitHub, confirme que o app **Cloudflare Workers and Pages** tem acesso a `radatz-academy-br-website`, mantendo a opção **Only select repositories** e preservando os demais repositórios já autorizados. Após um novo deploy de `main`, confira a versão ativa em **Deployments** e teste [o sitemap público](https://radatzacademy.com.br/sitemap.xml). Não é necessário alterar o DNS.
